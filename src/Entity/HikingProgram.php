@@ -14,6 +14,7 @@ class HikingProgram
 
     public const QUARTER_COURTS_SEJOURS = 4;
     public const QUARTER_PRIVATE = 5;
+    public const QUARTER_FOURTH_TRIMESTER = 6;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -22,6 +23,9 @@ class HikingProgram
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $title = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $subtitle = null;
 
     #[ORM\Column(length: 4)]
     private ?int $year = null;
@@ -58,6 +62,18 @@ class HikingProgram
     public function setTitle(string $title): static
     {
         $this->title = $title;
+
+        return $this;
+    }
+
+    public function getSubtitle(): ?string
+    {
+        return $this->subtitle;
+    }
+
+    public function setSubtitle(?string $subtitle): static
+    {
+        $this->subtitle = $subtitle;
 
         return $this;
     }

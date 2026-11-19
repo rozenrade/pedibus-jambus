@@ -38,10 +38,10 @@ class Recipe
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
-    #[ORM\Column(type: 'text')]
+    #[ORM\Column(type: 'text', nullable: true)]
     private ?string $ingredients = null;
 
-    #[ORM\Column(type: 'text')]
+    #[ORM\Column(type: 'text', nullable: true)]
     private ?string $steps = null;
 
     #[ORM\Column(nullable: true)]
@@ -88,7 +88,7 @@ class Recipe
         return $this->ingredients;
     }
 
-    public function setIngredients(string $ingredients): static
+    public function setIngredients(?string $ingredients): static
     {
         $this->ingredients = $ingredients;
         return $this;
@@ -107,7 +107,7 @@ class Recipe
         return $this->steps;
     }
 
-    public function setSteps(string $steps): static
+    public function setSteps(?string $steps): static
     {
         $this->steps = $steps;
         return $this;

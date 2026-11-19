@@ -7,6 +7,10 @@
 {% endblock %}
 
 {% block body %}
+    <form id="delete-recipe-photo" method="post" action="{{ path('admin_recipes_delete_photo', {'id': recipe.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete-recipe-photo-' ~ recipe.id) }}">
+    </form>
+
     <div class="min-h-screen bg-gray-50 p-4">
         <div class="max-w-2xl mx-auto">
             <div class="mb-8">
@@ -65,6 +69,9 @@
                         <div class="mt-4">
                             <p class="text-sm text-gray-600 mb-2">Photo actuelle :</p>
                             <img src="{{ vich_uploader_asset(recipe, 'photoFile') }}" alt="{{ recipe.title }}" class="w-40 rounded-lg border border-gray-200">
+                            <button type="submit" form="delete-recipe-photo" class="mt-3 inline-flex items-center px-3 py-2 border border-red-200 rounded-lg text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100">
+                                Supprimer la photo
+                            </button>
                         </div>
                     {% endif %}
                 </div>

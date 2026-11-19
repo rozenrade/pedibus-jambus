@@ -6,11 +6,14 @@ use App\Entity\Album;
 use App\Form\AlbumType;
 use App\Repository\AlbumRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Vich\UploaderBundle\Mapping\PropertyMappingFactory;
+use Vich\UploaderBundle\Storage\StorageInterface;
 
 #[Route('/admin/albums')]
 class AlbumController extends AbstractController
@@ -101,6 +104,67 @@ class AlbumController extends AbstractController
             'album' => $album,
             'form' => $form->createView(),
         ]);
+    }
+
+    #[Route('/{id}/cover/delete', name: 'admin_album_delete_cover', methods: ['POST'], requirements: ['id' => '\d+'])]
+    public function deleteCover(
+        Request $request,
+        Album $album,
+        EntityManagerInterface $em,
+        PropertyMappingFactory $mappingFactory,
+        StorageInterface $storage,
+        LoggerInterface $logger
+    ): Response {
+        if (!$this->isGranted('ROLE_ADMIN')) {
+            return $this->redirectToRoute('app_home');
+        }
+
+        $editRoute = ['id' => $album->getId()];
+
+        if (!$this->isCsrfTokenValid('delete-album-cover-' . $album->getId(), $request->request->get('_token'))) {
+            $this->addFlash('error', "La demande de suppression de l'image est invalide.");
+
+            return $this->redirectToRoute('admin_album_edit', $editRoute);
+        }
+
+        if (!$album->getCoverImage()) {
+            $this->addFlash('error', "Cet album n'a pas d'image à supprimer.");
+
+            return $this->redirectToRoute('admin_album_edit', $editRoute);
+        }
+
+        $mapping = $mappingFactory->fromField($album, 'coverImageFile');
+        if (null === $mapping) {
+            throw new \LogicException('No VichUploader mapping found for Album::coverImageFile.');
+        }
+
+        try {
+            $removed = $storage->remove($album, $mapping);
+        } catch (\Exception $exception) {
+            $logger->error('Unable to delete album cover.', [
+                'album_id' => $album->getId(),
+                'exception' => $exception,
+            ]);
+            $this->addFlash('error', "L'image n'a pas pu être supprimée.");
+
+            return $this->redirectToRoute('admin_album_edit', $editRoute);
+        }
+
+        if (!$removed) {
+            $logger->error('VichUploader did not remove the album cover.', [
+                'album_id' => $album->getId(),
+            ]);
+            $this->addFlash('error', "L'image n'a pas pu être supprimée.");
+
+            return $this->redirectToRoute('admin_album_edit', $editRoute);
+        }
+
+        $mapping->erase($album);
+        $em->flush();
+
+        $this->addFlash('success', "L'image a été supprimée avec succès");
+
+        return $this->redirectToRoute('admin_album_edit', $editRoute);
     }
 
     #[Route('/{id}/delete', name: 'admin_album_delete', methods: ['GET', 'POST'], requirements: ['id' => '\d+'])]

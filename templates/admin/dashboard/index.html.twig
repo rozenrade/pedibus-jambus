@@ -389,9 +389,21 @@
                                                         <span class="text-sm text-gray-500">
                                                             {{ program.year }}
                                                         </span>
-                                                        {% if program.quarter %}
+                                                        {% if program.quarter == constant('App\\Entity\\HikingProgram::QUARTER_FOURTH_TRIMESTER') %}
                                                             <span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">
-                                                                {{ program.quarter }}er trimestre
+                                                                4ème trimestre
+                                                            </span>
+                                                        {% elseif program.quarter == constant('App\\Entity\\HikingProgram::QUARTER_COURTS_SEJOURS') %}
+                                                            <span class="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded-full">
+                                                                Courts séjours
+                                                            </span>
+                                                        {% elseif program.quarter == constant('App\\Entity\\HikingProgram::QUARTER_PRIVATE') %}
+                                                            <span class="px-2 py-1 text-xs bg-red-100 text-red-800 rounded-full">
+                                                                Privé
+                                                            </span>
+                                                        {% elseif program.quarter %}
+                                                            <span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">
+                                                                {{ program.quarter == 1 ? '1er' : program.quarter ~ 'ème' }} trimestre
                                                             </span>
                                                         {% else %}
                                                             <span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">

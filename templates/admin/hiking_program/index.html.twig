@@ -51,18 +51,21 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {% for program in programs %}
-                                <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow flex flex-col">
+                                <div class="min-w-0 bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow flex flex-col">
 
                                     {# Titre du programme #}
-                                    <div class="mb-2">
+                                    <div class="mb-2 min-w-0">
                                         {% if program.title %}
-                                            <h3 class="text-base font-semibold text-gray-900 leading-snug">
+                                            <h3 class="break-words text-base font-semibold text-gray-900 leading-snug">
                                                 {{ program.title }}
                                             </h3>
                                         {% else %}
                                             <h3 class="text-base font-medium text-gray-400 italic">
                                                 Programme sans titre
                                             </h3>
+                                        {% endif %}
+                                        {% if program.subtitle %}
+                                            <p class="mt-1 break-words text-sm text-gray-600">{{ program.subtitle }}</p>
                                         {% endif %}
                                     </div>
 
@@ -80,9 +83,13 @@
                                             <span class="inline-block px-2 py-1 text-xs bg-red-100 text-red-800 rounded">
                                                 Privé
                                             </span>
+                                        {% elseif program.quarter == constant('App\\Entity\\HikingProgram::QUARTER_FOURTH_TRIMESTER') %}
+                                            <span class="inline-block px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded">
+                                                4ème trimestre
+                                            </span>
                                         {% else %}
                                             <span class="inline-block px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded">
-                                                {{ program.quarter }}er trimestre
+                                                {{ program.quarter == 1 ? '1er' : program.quarter ~ 'ème' }} trimestre
                                             </span>
                                         {% endif %}
                                     </div>

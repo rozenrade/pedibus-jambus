@@ -34,6 +34,7 @@ class RecipeType extends AbstractType
             ])
             ->add('ingredients', TextareaType::class, [
                 'label' => 'Ingrédients (un par ligne)',
+                'required' => false,
                 'attr' => [
                     'rows' => 8,
                     'placeholder' => "200g de farine\n3 œufs\n100g de sucre\n...",
@@ -41,6 +42,7 @@ class RecipeType extends AbstractType
             ])
             ->add('steps', TextareaType::class, [
                 'label' => 'Étapes de préparation (une par ligne)',
+                'required' => false,
                 'attr' => [
                     'rows' => 10,
                     'placeholder' => "Préchauffer le four à 180°C\nMélanger la farine et le sucre\n...",

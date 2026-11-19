@@ -43,10 +43,11 @@ class HikingProgramRepository extends ServiceEntityRepository
     public function findPublicPrograms(): array
     {
         return $this->createQueryBuilder('p')
+            ->addSelect('CASE WHEN p.quarter IS NULL THEN 0 WHEN p.quarter = 6 THEN 4 WHEN p.quarter = 4 THEN 5 WHEN p.quarter = 5 THEN 6 ELSE p.quarter END AS HIDDEN quarterOrder')
             ->andWhere('p.isPublic = :isPublic')
             ->setParameter('isPublic', true)
             ->orderBy('p.year', 'DESC')
-            ->addOrderBy('p.quarter', 'ASC')
+            ->addOrderBy('quarterOrder', 'ASC')
             ->getQuery()
             ->getResult();
     }
@@ -63,8 +64,9 @@ class HikingProgramRepository extends ServiceEntityRepository
         }
 
         return $qb
+            ->addSelect('CASE WHEN p.quarter IS NULL THEN 0 WHEN p.quarter = 6 THEN 4 WHEN p.quarter = 4 THEN 5 WHEN p.quarter = 5 THEN 6 ELSE p.quarter END AS HIDDEN quarterOrder')
             ->orderBy('p.year', 'DESC')
-            ->addOrderBy('p.quarter', 'ASC')
+            ->addOrderBy('quarterOrder', 'ASC')
             ->getQuery()
             ->getResult();
     }

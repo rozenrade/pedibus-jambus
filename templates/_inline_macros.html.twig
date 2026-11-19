@@ -1,0 +1,29 @@
+{# Photo ronde, ou icône par défaut si le membre n'a pas de photo #}
+{% macro avatar(member, classes, iconClass) %}
+    {% if member.hasPhoto %}
+        <img src="{{ vich_uploader_asset(member, 'photoFile') }}" alt="{{ member.name }}" class="{{ classes }} rounded-full object-cover">
+    {% else %}
+        <div class="{{ classes }} rounded-full bg-gray-100 flex items-center justify-center">
+            <i class="fas fa-user {{ iconClass }} text-gray-300" aria-hidden="true"></i>
+        </div>
+    {% endif %}
+{% endmacro %}
+
+{# Boutons Photo / Supprimer, visibles uniquement en mode édition #}
+{% macro memberTools(member) %}
+    {% if is_granted('ROLE_ADMIN') %}
+        <div class="edit-only items-center gap-2 mb-2">
+            <button type="button" data-photo-url="{{ path('admin_inline_member_photo', {id: member.id}) }}" class="px-2 py-1 text-xs bg-white border border-gray-300 rounded shadow-sm hover:bg-gray-50">📷 Photo</button>
+            <button type="button" data-member-delete="{{ path('admin_inline_member_delete', {id: member.id}) }}" class="px-2 py-1 text-xs bg-red-50 text-red-700 border border-red-200 rounded hover:bg-red-100">🗑 Supprimer</button>
+        </div>
+    {% endif %}
+{% endmacro %}
+
+{# Bouton d'ajout d'un membre dans une catégorie #}
+{% macro addButton(category, label) %}
+    {% if is_granted('ROLE_ADMIN') %}
+        <div class="edit-only justify-center mt-4">
+            <button type="button" data-member-add="{{ category }}" data-url="{{ path('admin_inline_member_create') }}" class="px-4 py-2 text-sm bg-green-600 text-white rounded-lg hover:bg-green-700">+ {{ label }}</button>
+        </div>
+    {% endif %}
+{% endmacro %}

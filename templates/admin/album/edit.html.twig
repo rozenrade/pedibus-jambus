@@ -7,6 +7,10 @@
 {% endblock %}
 
 {% block body %}
+    <form id="delete-album-cover" method="post" action="{{ path('admin_album_delete_cover', {'id': album.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete-album-cover-' ~ album.id) }}">
+    </form>
+
     <div class="container mx-auto px-4 py-8 max-w-4xl">
         <div class="mb-8">
             <h1 class="text-3xl font-bold text-gray-900">Modifier l'album</h1>
@@ -53,6 +57,9 @@
                         <a href="{{ asset(coverPath) }}" target="_blank" rel="noopener noreferrer">
                             <img src="{{ coverPath | imagine_filter('thumbnail') }}" alt="Couverture actuelle" width="400" height="400" loading="lazy" decoding="async" class="max-w-xs rounded border border-gray-200">
                         </a>
+                        <button type="submit" form="delete-album-cover" class="mt-3 inline-flex items-center px-3 py-2 border border-red-200 rounded-lg text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100">
+                            Supprimer l'image
+                        </button>
                     </div>
                 {% endif %}
             </div>

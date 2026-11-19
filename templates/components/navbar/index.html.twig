@@ -141,10 +141,60 @@
 
 			<!-- Burger mobile -->
 			<div class="md:hidden flex-shrink-0">
-				<button id="burger-btn" class="bg-green-100 text-green-700 p-3 rounded-lg hover:bg-green-200 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50">
+				<button id="burger-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu" class="bg-green-100 text-green-700 p-3 rounded-lg hover:bg-green-200 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50">
 					<i id="burger-icon" class="fas fa-bars text-xl"></i>
 				</button>
 			</div>
+		</div>
+	</div>
+
+	<div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white">
+		<div class="max-w-7xl mx-auto px-4 py-3 space-y-1">
+			{% if is_granted('ROLE_ADMIN') %}
+				<a href="{{ path('admin_dashboard') }}" class="block rounded-lg px-3 py-2 font-medium text-gray-700 hover:bg-green-50 hover:text-green-700">
+					<i class="fas fa-cog mr-2"></i>Administration
+				</a>
+				<div class="border-t border-gray-100 my-2"></div>
+			{% endif %}
+
+			<a href="{{ path('app_about_us') }}" class="block rounded-lg px-3 py-2 font-medium text-gray-700 hover:bg-green-50 hover:text-green-700">
+				<i class="fas fa-info-circle mr-2"></i>Qui sommes-nous
+			</a>
+			<a href="{{ path('app_outlings') }}" class="block rounded-lg px-3 py-2 font-medium text-gray-700 hover:bg-green-50 hover:text-green-700">
+				<i class="fas fa-hiking mr-2"></i>Sorties
+			</a>
+			<a href="{{ path('public_programs_index') }}" class="block rounded-lg px-3 py-2 font-medium text-gray-700 hover:bg-green-50 hover:text-green-700">
+				<i class="fas fa-calendar-alt mr-2"></i>Programmes
+			</a>
+			<a href="{{ path('public_album') }}" class="block rounded-lg px-3 py-2 font-medium text-gray-700 hover:bg-green-50 hover:text-green-700">
+				<i class="fas fa-images mr-2"></i>Galerie
+			</a>
+			<a href="{{ path('public_recipes_index') }}" class="block rounded-lg px-3 py-2 font-medium text-gray-700 hover:bg-green-50 hover:text-green-700">
+				<i class="fas fa-utensils mr-2"></i>Nos recettes
+			</a>
+
+			{% if is_granted('ROLE_ADMIN') %}
+				<div class="border-t border-gray-100 my-2"></div>
+				<a href="{{ path('admin_album_index') }}" class="block rounded-lg px-3 py-2 text-gray-700 hover:bg-green-50 hover:text-green-700">Gérer les albums</a>
+				<a href="{{ path('admin_photo_index') }}" class="block rounded-lg px-3 py-2 text-gray-700 hover:bg-green-50 hover:text-green-700">Gérer les photos</a>
+				<a href="{{ path('admin_programs_index') }}" class="block rounded-lg px-3 py-2 text-gray-700 hover:bg-green-50 hover:text-green-700">Gérer les documents</a>
+				<a href="{{ path('admin_member_index') }}" class="block rounded-lg px-3 py-2 text-gray-700 hover:bg-green-50 hover:text-green-700">Gérer les membres</a>
+				<a href="{{ path('admin_recipes_index') }}" class="block rounded-lg px-3 py-2 text-gray-700 hover:bg-green-50 hover:text-green-700">Gérer les recettes</a>
+			{% endif %}
+
+			<div class="border-t border-gray-100 my-2"></div>
+			{% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
+				<a href="{{ path('my_account') }}" class="block rounded-lg px-3 py-2 text-gray-700 hover:bg-green-50 hover:text-green-700">
+					<i class="fas fa-user mr-2"></i>Mon compte
+				</a>
+				<a href="{{ path('app_logout') }}" class="block rounded-lg px-3 py-2 text-red-600 hover:bg-red-50">
+					<i class="fas fa-sign-out-alt mr-2"></i>Déconnexion
+				</a>
+			{% else %}
+				<a href="{{ path('app_login') }}" class="block rounded-lg px-3 py-2 text-gray-700 hover:bg-green-50 hover:text-green-700">
+					<i class="fas fa-sign-in-alt mr-2"></i>Connexion
+				</a>
+			{% endif %}
 		</div>
 	</div>
 </nav>

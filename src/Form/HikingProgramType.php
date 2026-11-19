@@ -24,6 +24,10 @@ class HikingProgramType extends AbstractType
                 'label' => 'Nom du document',
                 'required' => false,
             ])
+            ->add('subtitle', TextType::class, [
+                'label' => 'Sous-titre',
+                'required' => false,
+            ])
 
             ->add('year', IntegerType::class, [
                 'label' => 'Année',
@@ -43,6 +47,7 @@ class HikingProgramType extends AbstractType
                     '1er trimestre' => 1,
                     '2ème trimestre' => 2,
                     '3ème trimestre' => 3,
+                    '4ème trimestre' => HikingProgram::QUARTER_FOURTH_TRIMESTER,
                     'Courts séjours' => HikingProgram::QUARTER_COURTS_SEJOURS,
                     'Privé' => HikingProgram::QUARTER_PRIVATE,
                 ],

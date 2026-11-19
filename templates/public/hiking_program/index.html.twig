@@ -41,7 +41,7 @@
                                             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                                                 <div class="flex-1">
                                                     <!-- Titre et informations -->
-                                                    <div class="flex items-start gap-4">
+                                                    <div class="flex min-w-0 items-start gap-4">
 
                                                         <!-- Icône PDF -->
                                                         <div class="flex-shrink-0">
@@ -52,10 +52,10 @@
                                                             </div>
                                                         </div>
 
-                                                        {% if program.title %}
-                                                            <h2 class="text-2xl font-bold text-black">{{ program.title }}</h2>
-                                                        {% endif %}
                                                         <div class="flex-1 min-w-0">
+                                                            {% if program.title %}
+                                                                <h2 class="mb-2 break-words text-2xl font-bold text-black">{{ program.title }}</h2>
+                                                            {% endif %}
                                                             <h3 class="text-xl font-semibold text-gray-900 mb-2">
                                                                 {% if program.quarter == null %}
                                                                     <p class="text-blue-600">Sorties Grandes Évasions</p>
@@ -63,6 +63,8 @@
                                                                     <p class="text-red-600">Courts séjours</p>
                                                                 {% elseif program.quarter == 5 %}
                                                                     <p class="text-red-600">Privé</p>
+                                                                {% elseif program.quarter == constant('App\\Entity\\HikingProgram::QUARTER_FOURTH_TRIMESTER') %}
+                                                                    <p class="text-green-600">Programme du 4ème trimestre</p>
                                                                 {% elseif program.quarter == 1 %}
                                                                     <p class="text-green-600">Programme du {{ program.quarter }}er trimestre</p>
                                                                 {% elseif program.quarter > 1 %}
@@ -72,7 +74,7 @@
                                                             </h3>
 
                                                             <!-- Badges -->
-                                                            <div class="flex flex-wrap gap-2 mb-3">
+                                                            <div class="flex flex-wrap items-center gap-2 mb-3">
                                                                 {% if program.updateAt %}
                                                                     <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100/80 text-gray-800 backdrop-blur-sm">
                                                                         <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,6 +82,9 @@
                                                                         </svg>
                                                                         {{ program.updateAt|date('d/m/Y') }}
                                                                     </span>
+                                                                {% endif %}
+                                                                {% if program.subtitle %}
+                                                                    <span class="break-words text-sm font-medium text-gray-700">{{ program.subtitle }}</span>
                                                                 {% endif %}
                                                             </div>
                                                         </div>

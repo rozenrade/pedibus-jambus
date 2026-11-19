@@ -7,11 +7,14 @@ use App\Entity\Recipe;
 use App\Form\RecipeType;
 use App\Repository\RecipeRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Vich\UploaderBundle\Mapping\PropertyMappingFactory;
+use Vich\UploaderBundle\Storage\StorageInterface;
 
 #[Route('/admin/recipes')]
 #[IsGranted('ROLE_ADMIN')]
@@ -64,6 +67,63 @@ class RecipeController extends AbstractController
             'recipe' => $recipe,
             'form' => $form->createView(),
         ]);
+    }
+
+    #[Route('/{id}/photo/delete', name: 'admin_recipes_delete_photo', methods: ['POST'], requirements: ['id' => '\d+'])]
+    public function deletePhoto(
+        Request $request,
+        Recipe $recipe,
+        EntityManagerInterface $em,
+        PropertyMappingFactory $mappingFactory,
+        StorageInterface $storage,
+        LoggerInterface $logger
+    ): Response {
+        $editRoute = ['id' => $recipe->getId()];
+
+        if (!$this->isCsrfTokenValid('delete-recipe-photo-' . $recipe->getId(), $request->request->get('_token'))) {
+            $this->addFlash('error', "La demande de suppression de l'image est invalide.");
+
+            return $this->redirectToRoute('admin_recipes_edit', $editRoute);
+        }
+
+        if (!$recipe->hasPhoto()) {
+            $this->addFlash('error', "Cette recette n'a pas de photo à supprimer.");
+
+            return $this->redirectToRoute('admin_recipes_edit', $editRoute);
+        }
+
+        $mapping = $mappingFactory->fromField($recipe, 'photoFile');
+        if (null === $mapping) {
+            throw new \LogicException('No VichUploader mapping found for Recipe::photoFile.');
+        }
+
+        try {
+            $removed = $storage->remove($recipe, $mapping);
+        } catch (\Exception $exception) {
+            $logger->error('Unable to delete recipe photo.', [
+                'recipe_id' => $recipe->getId(),
+                'exception' => $exception,
+            ]);
+            $this->addFlash('error', "L'image n'a pas pu être supprimée.");
+
+            return $this->redirectToRoute('admin_recipes_edit', $editRoute);
+        }
+
+        if (!$removed) {
+            $logger->error('VichUploader did not remove the recipe photo.', [
+                'recipe_id' => $recipe->getId(),
+            ]);
+            $this->addFlash('error', "L'image n'a pas pu être supprimée.");
+
+            return $this->redirectToRoute('admin_recipes_edit', $editRoute);
+        }
+
+        $mapping->erase($recipe);
+        $em->flush();
+
+        $this->addFlash('success', "L'image a été supprimée avec succès");
+
+        return $this->redirectToRoute('admin_recipes_edit', $editRoute);
     }
 
     #[Route('/{id}/delete', name: 'admin_recipes_delete', methods: ['POST'], requirements: ['id' => '\d+'])]
