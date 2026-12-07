@@ -124,7 +124,7 @@
                                             <div class="aspect-square overflow-hidden rounded-lg bg-gray-100 cursor-pointer group">
                                                 {% if photo.imageName %}
                                                     <img src="{{ ('uploads/photos/' ~ photo.imageName)|imagine_filter('thumbnail') }}"
-                                                        data-full="{{ ('uploads/photos/' ~ photo.imageName)|imagine_filter('display') }}"
+                                                        data-full="{{ asset('uploads/photos/' ~ photo.imageName) }}"
                                                         alt="{{ photo.title ? photo.title : 'Photo ' ~ loop.index }}"
                                                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300 lightbox-image"
                                                         data-album="{{ album.id }}" data-photo-id="{{ photo.id }}" data-index="{{ loop.index0 }}">
@@ -222,7 +222,7 @@
 
         <!-- Image -->
         <div class="relative z-40 flex items-center justify-center h-full p-2 md:p-4">
-            <img id="lightbox-img" class="max-w-full max-h-[85vh] md:max-h-[90vh] object-contain rounded-lg" src="" alt="">
+            <img id="lightbox-img" class="w-auto h-auto max-w-[75vw] max-h-[75vh] object-contain rounded-lg" src="" alt="">
         </div>
 
         <!-- Compteur -->
@@ -271,14 +271,6 @@
                 overlay.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
 
-                // Adapter la taille sur mobile
-                if (window.innerWidth < 768) {
-                    img.classList.add('max-h-[75vh]');
-                    img.classList.remove('max-h-[90vh]');
-                    } else {
-                    img.classList.remove('max-h-[75vh]');
-                    img.classList.add('max-h-[90vh]');
-                }
             }
 
             // Fermer lightbox
@@ -317,7 +309,7 @@
 
             // Fermer en cliquant sur l'overlay
             overlay.addEventListener('click', function (e) {
-                if (e.target === overlay) {
+                if (!e.target.closest('#lightbox-img, #lightbox-close, #lightbox-prev, #lightbox-next, #lightbox-counter')) {
                     closeLightbox();
                 }
             });
@@ -347,18 +339,6 @@
                 }
             });
 
-            // Adapter au redimensionnement
-            window.addEventListener('resize', function () {
-                if (! overlay.classList.contains('hidden')) {
-                    if (window.innerWidth < 768) {
-                        img.classList.add('max-h-[75vh]');
-                        img.classList.remove('max-h-[90vh]');
-                        } else {
-                        img.classList.remove('max-h-[75vh]');
-                        img.classList.add('max-h-[90vh]');
-                    }
-                }
-            });
         });
     </script>
 {% endblock %}

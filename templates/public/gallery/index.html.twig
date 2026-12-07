@@ -96,12 +96,22 @@
                                             </div>
                                         </div>
 
-                                        <!-- Bouton voir tout -->
-                                        <a href="{{ path('public_album_show', {slug: album.slug}) }}"
-                                            class="hidden md:flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors text-sm font-medium">
-                                            <i class="fas fa-external-link-alt text-xs"></i>
-                                            Voir tout
-                                        </a>
+                                        <!-- Actions -->
+                                        <div class="hidden md:flex items-center gap-3 flex-shrink-0">
+                                            {% if is_granted('ROLE_ADMIN') %}
+                                                <a href="{{ path('admin_album_edit', {'id': album.id}) }}"
+                                                    class="inline-flex items-center gap-2 px-4 py-2 bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 rounded-lg shadow-sm transition-colors text-sm font-medium whitespace-nowrap">
+                                                    <i class="fas fa-edit text-xs" aria-hidden="true"></i>
+                                                    Modifier l'album
+                                                </a>
+                                            {% endif %}
+
+                                            <a href="{{ path('public_album_show', {slug: album.slug}) }}"
+                                                class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors text-sm font-medium whitespace-nowrap">
+                                                <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
+                                                Voir tout
+                                            </a>
+                                        </div>
                                     </div>
 
                                     <!-- Carrousel horizontal des photos -->
@@ -124,9 +134,8 @@
                                                         <!-- Image -->
                                                         <div class="relative aspect-square overflow-hidden">
                                                             <img
-                                                            src="{{ asset('uploads/photos/' ~ photo.imageName) }}"
                                                             src="{{ ('uploads/photos/' ~ photo.imageName)|imagine_filter('thumbnail') }}"
-                                                            data-full="{{ ('uploads/photos/' ~ photo.imageName)|imagine_filter('display') }}"
+                                                            data-full="{{ asset('uploads/photos/' ~ photo.imageName) }}"
                                                             alt="{{ photo.title ? photo.title : 'Photo ' ~ loop.index }}"
                                                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                                             loading="lazy"
@@ -245,7 +254,8 @@
         </div>
 
         <!-- Contenu de la lightbox -->
-        <div class="relative z-10 h-full flex flex-col">
+        <div class="relative z-10 h-full flex flex-col"
+            onclick="if (!event.target.closest('button, img, #lightbox-info, #lightbox-loader, #lightbox-thumbnails')) closeLightbox()">
             <!-- En-tête -->
             <div class="flex items-center justify-between p-4 md:p-6 text-white">
                 <div class="flex items-center gap-3">
@@ -287,9 +297,9 @@
                 </button>
 
                 <!-- Image principale -->
-                <div class="relative max-w-4xl w-full">
+                <div class="relative flex items-center justify-center max-w-[75vw] max-h-[75vh]">
                     <img id="lightbox-image"
-                        class="w-full h-auto max-h-[70vh] object-contain rounded-lg lightbox-image"
+                        class="block w-auto h-auto max-w-[75vw] max-h-[75vh] object-contain rounded-lg lightbox-image"
                         src=""
                         alt=""
                         onload="imageLoaded()">

@@ -69,5 +69,23 @@
             {{ include('components/footer/index.html.twig') }}
         </div>
 
+        <div id="image-zoom-modal"
+            class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/95 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image agrandie"
+            aria-hidden="true">
+            <button id="image-zoom-close"
+                type="button"
+                class="absolute top-4 right-4 z-10 rounded-full bg-black/50 p-3 text-white hover:bg-black/70"
+                aria-label="Fermer l'image agrandie">
+                <i class="fas fa-times text-xl" aria-hidden="true"></i>
+            </button>
+            <img id="image-zoom-content"
+                class="block h-auto w-auto max-h-[75vh] max-w-[75vw] object-contain"
+                src=""
+                alt="">
+        </div>
+
     </body>
 </html>

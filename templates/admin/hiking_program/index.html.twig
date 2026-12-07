@@ -121,10 +121,18 @@
                                                     <svg class="w-4 h-4 mr-1 text-red-500" fill="currentColor" viewbox="0 0 20 20">
                                                         <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/>
                                                     </svg>
-                                                    Lien vers le PDF
+                                                    {{ program.title ?: 'Document principal' }}
                                                 </a>
-                                            {% else %}
+                                            {% elseif not program.additionalPdfName %}
                                                 <span class="text-sm text-gray-400">Aucun PDF</span>
+                                            {% endif %}
+                                            {% if program.additionalPdfName %}
+                                                <a href="{{ program.additionalPdfUrl }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center text-sm text-blue-600 hover:text-blue-800">
+                                                    <svg class="w-4 h-4 mr-1 text-red-500" fill="currentColor" viewbox="0 0 20 20">
+                                                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/>
+                                                    </svg>
+                                                    {{ program.additionalTitle ?: 'Document complémentaire' }}
+                                                </a>
                                             {% endif %}
                                         </div>
 
@@ -145,11 +153,6 @@
                                         </div>
                                     </div>
 
-                                    {% if program.updateAt %}
-                                        <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
-                                            Dernière mise à jour : {{ program.updateAt|date('d/m/Y') }}
-                                        </div>
-                                    {% endif %}
                                 </div>
 
 

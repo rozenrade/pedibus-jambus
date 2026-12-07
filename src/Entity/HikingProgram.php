@@ -43,6 +43,18 @@ class HikingProgram
     #[ORM\Column(nullable: true)]
     private ?int $pdfSize = null;
 
+    #[Vich\UploadableField(mapping: 'program_additional_pdf', fileNameProperty: 'additionalPdfName', size: 'additionalPdfSize')]
+    private ?File $additionalPdfFile = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $additionalPdfName = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $additionalPdfSize = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $additionalTitle = null;
+
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $updateAt = null;
 
@@ -141,6 +153,56 @@ class HikingProgram
         return $this;
     }
 
+    public function setAdditionalPdfFile(?File $additionalPdfFile = null): void
+    {
+        $this->additionalPdfFile = $additionalPdfFile;
+
+        if (null !== $additionalPdfFile) {
+            $this->updateAt = new \DateTimeImmutable();
+        }
+    }
+
+    public function getAdditionalPdfFile(): ?File
+    {
+        return $this->additionalPdfFile;
+    }
+
+    public function getAdditionalPdfName(): ?string
+    {
+        return $this->additionalPdfName;
+    }
+
+    public function setAdditionalPdfName(?string $additionalPdfName): static
+    {
+        $this->additionalPdfName = $additionalPdfName;
+
+        return $this;
+    }
+
+    public function getAdditionalPdfSize(): ?int
+    {
+        return $this->additionalPdfSize;
+    }
+
+    public function setAdditionalPdfSize(?int $additionalPdfSize): static
+    {
+        $this->additionalPdfSize = $additionalPdfSize;
+
+        return $this;
+    }
+
+    public function getAdditionalTitle(): ?string
+    {
+        return $this->additionalTitle;
+    }
+
+    public function setAdditionalTitle(?string $additionalTitle): static
+    {
+        $this->additionalTitle = $additionalTitle;
+
+        return $this;
+    }
+
     public function getUpdateAt(): ?\DateTimeImmutable
     {
         return $this->updateAt;
@@ -157,6 +219,11 @@ class HikingProgram
     public function getPdfUrl(): ?string
     {
         return $this->pdfName ? '/uploads/programs/' . $this->pdfName : null;
+    }
+
+    public function getAdditionalPdfUrl(): ?string
+    {
+        return $this->additionalPdfName ? '/uploads/programs/' . $this->additionalPdfName : null;
     }
 
     // Méthode pour afficher l'objet
